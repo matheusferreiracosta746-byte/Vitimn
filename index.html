@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pelé Panel</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #151515;
+            --accent-red: #ff3e3e; /* Vermelho principal */
+            --accent-dark: #8b1e1e; /* Vermelho escuro */
+            --text-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            width: 350px;
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            text-align: center;
+        }
+
+        h1 { font-size: 24px; margin-bottom: 20px; color: var(--accent-red); }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(to right, var(--accent-red), var(--accent-dark));
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .function-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .switch {
+            width: 40px;
+            height: 20px;
+            background: #333;
+            border-radius: 10px;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .switch.active { background: var(--accent-red); }
+
+        .switch::before {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: 0.3s;
+        }
+
+        .switch.active::before { left: 22px; }
+    </style>
+</head>
+<body>
+
+<div class="container" id="tela-login">
+    <h1>PELÉ 1.0</h1>
+    <p>Sistema de Controle</p>
+    <input type="password" id="key" placeholder="Digite sua chave..." style="width: 80%; padding: 10px; margin: 20px 0; border-radius: 5px; border:none;">
+    <button class="btn" onclick="entrar()">ENTRAR</button>
+</div>
+
+<div class="container" id="tela-menu" style="display:none;">
+    <h1 style="text-align: left; font-size: 18px;">PELÉ PANEL</h1>
+    <div class="function-item">
+        <span>HS Alto</span>
+        <div class="switch" onclick="toggle(this)"></div>
+    </div>
+    <div class="function-item">
+        <span>HS Neck Legit</span>
+        <div class="switch" onclick="toggle(this)"></div>
+    </div>
+    <button class="btn" onclick="injetar()">INJETAR</button>
+</div>
+
+<script>
+    function entrar() {
+        document.getElementById('tela-login').style.display = 'none';
+        document.getElementById('tela-menu').style.display = 'block';
+    }
+
+    function toggle(el) {
+        el.classList.toggle('active');
+    }
+
+    function injetar() {
+        alert("Injetando configurações...");
+    }
+</script>
+
+</body>
+</html>
